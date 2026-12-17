@@ -1,0 +1,146 @@
+@use "../styles" as *;
+
+.section {
+  overflow-x: clip;
+  padding: 48px 0;
+  background: linear-gradient(to bottom, #fff, $cream);
+  @include up(md) {
+    padding: 84px 0;
+  }
+}
+.inner {
+  @include container;
+  text-align: center;
+}
+.title {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: 4%;
+  color: $navy;
+  @include up(md) {
+    font-size: 32px;
+  }
+}
+.text {
+  max-width: 587px;
+  margin: 8px auto 0;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0.03em;
+  color: ink(0.6);
+  @include up(md) {
+    font-size: 15px;
+  }
+}
+
+// photo group is centered; rectangles are mirrored around its center, tucked behind the photos
+.group {
+  position: relative;
+  width: 100%;
+  max-width: 618px;
+  margin: 32px auto 0;
+  @include up(md) {
+    width: 70%;
+  }
+}
+.rect {
+  top: 50%;
+  display: none;
+  width: 22.5%;
+  aspect-ratio: 139 / 196;
+  transform: translateY(50%);
+  @include up(md) {
+    display: block;
+  }
+}
+.rectLeft {
+  left: -15.2%;
+}
+.rectRight {
+  right: -15.2%;
+}
+.photos {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.side {
+  position: relative;
+  width: 31.5%;
+  aspect-ratio: 110 / 167;
+}
+.mid {
+  position: relative;
+  width: 37%;
+  aspect-ratio: 129 / 191;
+}
+
+.cta {
+  margin-top: 58px;
+}
+.ships {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 16px;
+  @include up(md) {
+    display: flex;
+  }
+}
+.shipsText {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #2e9b57;
+}
+.divider {
+  width: 2px;
+  height: 17px;
+  background: #c4c4c440;
+}
+.payments {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+.rating {
+  margin-top: 12px;
+  @include up(md) {
+    display: none;
+  }
+}
+.perks {
+  display: none;
+  max-width: 760px;
+  margin: 24px auto 0;
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.03em;
+  color: #676869;
+  @include up(md) {
+    display: flex;
+  }
+}
+.perk {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 3%;
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  & + & {
+    border-left: 1px solid $line;
+  }
+}

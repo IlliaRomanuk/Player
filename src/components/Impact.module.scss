@@ -1,0 +1,85 @@
+@use "../styles" as *;
+
+.section {
+  padding: 39px 0;
+  background: $lilac;
+  @include up(md) {
+    padding: 48px 0;
+  }
+}
+.inner {
+  @include container;
+  text-align: center;
+}
+.title {
+  margin-bottom: 18px;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: 4%;
+  font-style: regular;
+  @include up(md) {
+    font-size: 25px;
+  }
+}
+.list {
+  display: grid;
+  max-width: 804px;
+  margin: 0 auto;
+  @include up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+// mobile: first two stats only, each underlined (282px). Desktop: 3 columns with 1 x 122 dividers
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 282px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #c4c4c480;
+
+  @include up(md) {
+    width: auto;
+    height: 122px;
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+    border-left: 1px solid #c4c4c480;
+    &:first-child {
+      border-left: 0;
+    }
+  }
+}
+.second {
+  margin-top: 24px;
+  @include up(md) {
+    margin-top: 0;
+  }
+}
+.third {
+  display: none;
+  @include up(md) {
+    display: flex;
+  }
+}
+.ico {
+  margin-bottom: 8px;
+}
+.value {
+  font-family: $font-head;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 3%;
+  color: #15005b;
+}
+.label {
+  font-weight: 400;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 3%;
+}

@@ -1,0 +1,64 @@
+@use "../styles" as *;
+
+.list {
+  display: flex;
+  max-width: 1253px;
+  margin: 20px auto 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include up(md) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 70px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+.item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 33.333%;
+  padding: 0 12px;
+  scroll-snap-align: start;
+  @include up(md) {
+    width: auto;
+    padding: 0;
+  }
+}
+.logo {
+  max-width: 100%;
+  height: auto;
+}
+.text {
+  font-family: $font-head;
+  font-size: 14px;
+  color: ink(0.4);
+  @include up(md) {
+    font-size: 18px;
+  }
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  @include up(md) {
+    display: none;
+  }
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c4c4c4;
+}
+.dotActive {
+  background: #000;
+}

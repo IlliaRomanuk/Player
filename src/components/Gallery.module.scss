@@ -1,0 +1,71 @@
+@use "../styles" as *;
+
+.gallery {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 32px;
+  @include up(md) {
+    max-width: 520px;
+  }
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  padding: 8px;
+  transform: translateY(-50%);
+  font-size: 50px;
+  line-height: 28px;
+  color: ink(0.5);
+  &:hover {
+    color: $navy;
+  }
+}
+.prev {
+  left: 0;
+}
+.next {
+  right: 0;
+}
+.stage {
+  position: relative;
+}
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+.thumbs {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+.thumb {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border: 1px solid #fff;
+}
+.thumbActive {
+  border-color: $navy;
+}
+.thumbImg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.caption {
+  margin-top: 13px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 22px;
+  font-style: regular;
+  letter-spacing: 3%;
+  font-weight: 400;
+  color: #676869;
+}

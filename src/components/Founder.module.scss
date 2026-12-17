@@ -1,0 +1,126 @@
+@use "../styles" as *;
+
+// Desktop (xl) uses exact Figma coordinates inside a 1464 x 819 frame; below that it reflows.
+.section {
+  overflow-x: clip;
+  padding: 48px 0;
+  background: $lilac;
+  @include up(md) {
+    padding: 64px 0;
+  }
+  @include up(xl) {
+    padding: 0;
+  }
+}
+.inner {
+  @include container;
+  display: grid;
+  gap: 32px;
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 48px;
+  }
+  @include up(xl) {
+    position: relative;
+    display: block;
+    max-width: 1464px;
+    height: 819px;
+    padding-inline: 0;
+  }
+}
+.title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: 4%;
+  @include up(md) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  @include up(xl) {
+    position: absolute;
+    top: 113px;
+    left: 750px;
+  }
+}
+.collage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  aspect-ratio: 524 / 664;
+  @include up(md) {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    max-width: none;
+  }
+  @include up(xl) {
+    position: absolute;
+    top: 83px;
+    left: 123px;
+    width: 524px;
+  }
+}
+// layers: main photo (z 10) under the two small photos (z 20)
+.photoMain {
+  position: absolute;
+  top: 7.1%;
+  left: 14.7%;
+  z-index: 10;
+  width: 72.8%;
+  height: 85.8%;
+}
+.photoTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 150px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border: 3px solid #fff;
+}
+.photoBottom {
+  position: absolute;
+  top: 73.6%;
+  left: 75.3%;
+  z-index: 20;
+  width: 24.6%;
+  height: 26.4%;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 23px;
+  letter-spacing: 3%;
+  color: #6c6c6c;
+  @include up(md) {
+    grid-column: 2;
+    font-size: 15px;
+  }
+  @include up(xl) {
+    position: absolute;
+    top: 184px;
+    left: 750px;
+    width: 620px;
+  }
+}
+.cta {
+  display: none;
+  @include up(md) {
+    display: block;
+    grid-column: 2;
+  }
+  @include up(xl) {
+    position: absolute;
+    top: 668px;
+    left: 750px;
+  }
+}

@@ -1,0 +1,100 @@
+@use "../styles" as *;
+
+.section {
+  padding: 48px 0;
+  @include up(md) {
+    padding: 75px 0;
+  }
+}
+.inner {
+  @include container;
+  text-align: center;
+}
+.title {
+  margin-bottom: 46px;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  font-style: regular;
+  @include up(md) {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  @include up(md) {
+    max-width: none;
+    padding: 0 64px;
+  }
+}
+.arrow {
+  flex-shrink: 0;
+  padding: 4px;
+  font-size: 24px;
+  line-height: 32px;
+  color: ink(0.5);
+  &:hover {
+    color: $navy;
+  }
+  @include up(md) {
+    display: none;
+  }
+}
+.list {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  @include up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+// padding ratio 1.5 : 1 (vertical : horizontal)
+.card {
+  display: block;
+  padding: 77px 35px;
+  background: $lilac;
+  border-radius: 8px;
+}
+.cardMid {
+  background: $cream;
+}
+.cardHidden {
+  display: none;
+  @include up(md) {
+    display: block;
+  }
+}
+.ico {
+  margin: 0 auto 20px;
+}
+.cardTitle {
+  font-size: 22px;
+  line-height: 40px;
+  font-weight: 400;
+  font-style: regular;
+  letter-spacing: 4%;
+}
+.text {
+  margin-top: 15px;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 23px;
+  letter-spacing: 3%;
+  color: #676869;
+  @include up(md) {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+.cta {
+  margin-top: 56px;
+}
+.rating {
+  margin-top: 12px;
+}

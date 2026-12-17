@@ -1,0 +1,98 @@
+@use "../styles" as *;
+
+.section {
+  padding: 64px 0;
+  background: rgba(249, 240, 229, 0.6);
+  @include up(md) {
+    padding: 75px 0;
+    background: transparent;
+  }
+}
+// mobile order: title, gallery, list, CTA. Desktop: gallery in column 2 spanning all rows
+.inner {
+  @include container;
+  display: grid;
+  gap: 40px;
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px 40px;
+  }
+  @include up(xl) {
+    column-gap: 217px;
+  }
+}
+.title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: regular;
+  line-height: 40px;
+  @include up(md) {
+    align-self: end;
+    text-align: left;
+    font-size: 28px;
+  }
+}
+.gallery {
+  @include up(md) {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  @include up(md) {
+    gap: 28px;
+  }
+}
+.item {
+  padding-bottom: 24px;
+  border-bottom: 1px solid $line;
+  text-align: center;
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  @include up(md) {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+}
+.ico {
+  margin: 0 auto 8px;
+  @include up(md) {
+    margin: 0;
+    align-self: flex-start;
+  }
+}
+.itemTitle {
+  font-size: 22px;
+  font-weight: 400;
+  font-style: regular;
+  line-height: 24px;
+  letter-spacing: 4%;
+}
+.text {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 23px;
+  letter-spacing: 3%;
+  color: #6c6c6c;
+  @include up(md) {
+    font-size: 14px;
+  }
+}
+.mobileCta {
+  @include up(md) {
+    display: none;
+  }
+}
+.rating {
+  margin-top: 12px;
+}

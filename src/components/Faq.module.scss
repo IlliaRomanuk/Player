@@ -1,0 +1,135 @@
+@use "../styles" as *;
+
+.section {
+  overflow-x: clip;
+  padding-bottom: 48px;
+  @include up(md) {
+    padding-bottom: 64px;
+  }
+}
+.inner {
+  display: grid;
+  gap: 88px;
+  max-width: 1464px;
+  margin: 0 auto;
+  padding: 0 20px;
+  @include up(md) {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+    padding: 0 32px;
+  }
+  @include up(xl) {
+    grid-template-columns: 655px 388px;
+    justify-content: start;
+    gap: 50px;
+    padding-left: 225px;
+  }
+}
+.title {
+  margin-bottom: 44px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: 4%;
+  @include up(md) {
+    text-align: left;
+    font-size: 32px;
+  }
+}
+.item {
+  border-bottom: 1px solid $line;
+}
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 23px 0 10px 0;
+  text-align: left;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  font-style: regular;
+  letter-spacing: 4%;
+}
+.sign {
+  font-size: 28px;
+  line-height: 24px;
+}
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  font-size: 15px;
+  line-height: 22px;
+  color: #676869;
+  transition: grid-template-rows 0.3s;
+  @include up(md) {
+    font-size: 14px;
+  }
+
+  > p {
+    overflow: hidden;
+    font-weight: 400;
+    font-style: regular;
+    letter-spacing: 3%;
+  }
+}
+.open {
+  grid-template-rows: 1fr;
+  padding-bottom: 16px;
+}
+.mobileCta {
+  margin-top: 32px;
+  @include up(md) {
+    display: none;
+  }
+}
+.rating {
+  margin-top: 12px;
+}
+
+.collage {
+  position: relative;
+  display: none;
+  width: 100%;
+  max-width: 388px;
+  margin: 0 auto;
+  aspect-ratio: 388 / 599;
+  @include up(md) {
+    display: block;
+  }
+}
+.rect1 {
+  top: 11.19%;
+  left: 7.73%;
+  width: 38.4%;
+  height: 31.22%;
+}
+.rect2 {
+  top: 55.09%;
+  left: 61.34%;
+  width: 34.54%;
+  height: 31.55%;
+}
+.photoTop {
+  position: absolute;
+  top: 0.17%;
+  left: 56.96%;
+  width: 43.04%;
+  height: 42.24%;
+}
+.photoBottom {
+  position: absolute;
+  top: 73.46%;
+  left: 0;
+  width: 55.67%;
+  height: 26.54%;
+}
+.photoMid {
+  position: absolute;
+  top: 21.54%;
+  left: 20.62%;
+  width: 58.51%;
+  height: 59.26%;
+}

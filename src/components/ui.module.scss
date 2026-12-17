@@ -1,0 +1,80 @@
+@use "../styles" as *;
+
+.button {
+  display: inline-flex;
+  width: 100%;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  border-radius: 5px;
+  background: $navy;
+  color: #fff;
+  font-family: $font-body;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+  @include up(md) {
+    width: 356px;
+    max-width: 100%;
+    height: 56px;
+    font-size: 18px;
+  }
+}
+.arrowLow {
+  transform: translateY(7px);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 16px;
+  color: ink(0.7);
+}
+.stars {
+  color: $star;
+  letter-spacing: 0.1em;
+}
+
+// Image slot: the parent class must set `position` (relative/absolute) and the size.
+.img {
+  overflow: hidden;
+}
+.cover {
+  object-fit: cover;
+}
+.placeholder {
+  width: 100%;
+  height: 100%;
+}
+.warm {
+  background: linear-gradient(to bottom, #efe0d3, #c9a98f);
+}
+.grey {
+  background: linear-gradient(to bottom, #eceaee, #d6d2db);
+}
+
+.ico {
+  flex-shrink: 0;
+}
+
+// Decorative cream rectangle (rotated 180deg); parent class sets offsets and size
+.rect {
+  position: absolute;
+  pointer-events: none;
+  rotate: 180deg;
+  background: linear-gradient(
+    180deg,
+    rgba(249, 240, 229, 0.7) 0%,
+    rgba(249, 240, 229, 0.217) 100%
+  );
+}
